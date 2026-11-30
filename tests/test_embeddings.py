@@ -31,3 +31,21 @@ def test_embedding_rejects_long_sequences():
 
     with pytest.raises(ValueError, match="exceeds"):
         model(token_ids)
+
+
+def test_dropout_disabled_during_eval():
+    model = GPT2Embeddings(
+        vocab_size=100,
+        max_seq_length=20,
+        embedding_dim=60,
+        dropout=0.4
+    )
+
+    token_ids=torch.tensor([[13,54,65,645]])
+    
+    model.eval()
+
+    output1 = model(token_ids)
+    output2 = model(token_ids)
+
+    assert torch.equal(output1, output2) # these outputs should be identical because model.eval() disables dropout. Since The embedding weights haven't changed between the two forward passes, so the outputs should be identical
