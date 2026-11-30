@@ -107,3 +107,5 @@ def test_gradient_flow():
 
     assert model.token_embedding.weight.grad is not None
     assert model.position_embedding.weight.grad is not None
+    print(model.token_embedding.weight.grad)
+    print(model.position_embedding.weight.grad)
