@@ -13,8 +13,15 @@ class GPT2Embeddings(nn.Module):
             max_seq_length, embedding_dim
         )
 
+        self.max_seq_length=max_seq_length
+
     def forward(self, token_ids):
         batch_size, seq_length = token_ids.shape
+
+        if seq_length > self.max_seq_length:
+            raise ValueError(
+                f"Sequence length ({seq_length}) exceeds maximum context length ({self.max_seq_length})"
+            )
 
         # Generate position IDs: [0, 1, ..., seq_length - 1]
         position_ids = torch.arange(
