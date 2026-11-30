@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 
 class GPT2Embeddings(nn.Module):
-    def __innit__(self, vocab_size, max_seq_length, embedding_dim):
+    def __innit__(self, vocab_size, max_seq_length, embedding_dim, dropout=0.1):
         super().__innit__()
 
         self.token_embedding = nn.Embedding(
@@ -14,6 +14,8 @@ class GPT2Embeddings(nn.Module):
         )
 
         self.max_seq_length=max_seq_length
+
+        self.droput=nn.Dropout(p=dropout)
 
     def forward(self, token_ids):
         batch_size, seq_length = token_ids.shape
@@ -34,5 +36,8 @@ class GPT2Embeddings(nn.Module):
         position_vectors=self.position_embedding(position_ids)
 
         x = token_vectors + position_vectors
+
+        # apply droput
+        x = self.dropout(x)
 
         return x
