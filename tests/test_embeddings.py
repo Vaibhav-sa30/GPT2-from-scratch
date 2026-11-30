@@ -27,7 +27,7 @@ def test_embedding_rejects_long_sequences():
         embedding_dim=786
     )
 
-    token_ids=torch.token([[411,2,45,68,46]])
+    token_ids=torch.tensor([[411,2,45,68,46]])
 
     with pytest.raises(ValueError, match="exceeds"):
         model(token_ids)
