@@ -70,7 +70,7 @@ def test_dropout_active_during_training():
         [24,53,3,66]
     ])
 
-    model.eval()
+    model.train()
 
     output1 = model(token_ids)
     output2 = model(token_ids)
@@ -125,5 +125,13 @@ def test_gradient_flow():
 
     assert model.token_embedding.weight.grad is not None
     assert model.position_embedding.weight.grad is not None
+
+    assert torch.count_nonzero(
+        model.token_embedding.weight.grad
+    ) > 0
+    assert torch.count_nonzero(
+        model.position_embedding.weight.grad
+    ) > 0
+
     print(model.token_embedding.weight.grad)
     print(model.position_embedding.weight.grad)
