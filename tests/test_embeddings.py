@@ -1,5 +1,7 @@
 import torch
 from src.embeddings import GPT2Embeddings
+import pytest
+
 
 def test_embedding_output_shape():
     model = GPT2Embeddings(
@@ -16,3 +18,16 @@ def test_embedding_output_shape():
     output = model(token_ids)
 
     assert output.shape==(2,4,16)
+
+
+def test_embedding_rejects_long_sequences():
+    model = GPT2Embeddings(
+        vocab_size=1024,
+        max_seq_length=4,
+        embedding_dim=786
+    )
+
+    token_ids=torch.token([[411,2,45,68,46]])
+
+    with pytest.raises(ValueError, match="exceeds"):
+        model(token_ids)
