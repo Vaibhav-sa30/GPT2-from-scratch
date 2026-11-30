@@ -41,7 +41,7 @@ def test_dropout_disabled_during_eval():
         dropout=0.4
     )
 
-    token_ids=torch.tensor([[13,54,65,645]])
+    token_ids=torch.tensor([[13,54,65,6]])
     
     model.eval()
 
