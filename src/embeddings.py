@@ -2,8 +2,8 @@ import torch
 import torch.nn as nn
 
 class GPT2Embeddings(nn.Module):
-    def __innit__(self, vocab_size, max_seq_length, embedding_dim, dropout=0.1):
-        super().__innit__()
+    def __init__(self, vocab_size, max_seq_length, embedding_dim, dropout=0.1):
+        super().__init__()
 
         self.token_embedding = nn.Embedding(
             vocab_size, embedding_dim
