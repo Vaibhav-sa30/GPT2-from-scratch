@@ -86,3 +86,24 @@ def test_trainability():
 
     assert model.token_embedding.weight.requires_grad
     assert model.position_embedding.weight.requires_grad
+
+
+def test_gradient_flow():
+    model = GPT2Embeddings(
+        vocab_size=100,
+        max_seq_length=20,
+        embedding_dim=16
+    )
+
+    token_ids = torch.tensor([
+        [54,8,57,87]
+    ])
+
+    output = model(token_ids)
+
+    loss=output.sum()
+
+    loss.backward()
+
+    assert model.token_embedding.weight.grad is not None
+    assert model.position_embedding.weight.grad is not None
