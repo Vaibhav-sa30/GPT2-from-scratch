@@ -9,7 +9,7 @@ class GPT2Embeddings(nn.Module):
             vocab_size, embedding_dim
         )
 
-        self.positon_embedding = nn.Embedding(
+        self.position_embedding = nn.Embedding(
             max_seq_length, embedding_dim
         )
 
