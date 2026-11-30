@@ -19,6 +19,18 @@ def test_embedding_output_shape():
 
     assert output.shape==(2,4,16)
 
+def test_token_embedding_shape():
+    model = GPT2Embeddings(
+        vocab_size=100,
+        max_seq_length=20,
+        embedding_dim=16
+    )
+    token_ids = torch.tensor([[54,31,3,86]])
+
+    token_vector = model.token_embedding(token_ids)
+
+    assert token_vector.shape == (1,4,16)
+
 
 def test_embedding_rejects_long_sequences():
     model = GPT2Embeddings(
