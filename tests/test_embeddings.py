@@ -59,6 +59,24 @@ def test_embedding_rejects_long_sequences():
         model(token_ids)
 
 
+def test_dropout_active_during_training():
+    model=GPT2Embeddings(
+        vocab_size=100,
+        max_seq_length=20,
+        embedding_dim=16
+    )
+
+    token_ids=torch.tensor([
+        [24,53,3,66]
+    ])
+
+    model.eval()
+
+    output1 = model(token_ids)
+    output2 = model(token_ids)
+
+    assert not torch.equal(output1, output2)
+
 def test_dropout_disabled_during_eval():
     model = GPT2Embeddings(
         vocab_size=100,
