@@ -75,3 +75,14 @@ def test_dropout_disabled_during_eval():
     output2 = model(token_ids)
 
     assert torch.equal(output1, output2) # these outputs should be identical because model.eval() disables dropout. Since The embedding weights haven't changed between the two forward passes, so the outputs should be identical
+
+
+def test_trainability():
+    model = GPT2Embeddings(
+        vocab_size=100,
+        max_seq_length=20,
+        embedding_dim=16
+    )
+
+    assert model.token_embedding.weight.requires_grad
+    assert model.position_embedding.weight.requires_grad
