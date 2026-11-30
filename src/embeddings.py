@@ -15,7 +15,7 @@ class GPT2Embeddings(nn.Module):
 
         self.max_seq_length=max_seq_length
 
-        self.droput=nn.Dropout(p=dropout)
+        self.dropout=nn.Dropout(p=dropout)
 
     def forward(self, token_ids):
         batch_size, seq_length = token_ids.shape
