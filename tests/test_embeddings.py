@@ -135,3 +135,22 @@ def test_gradient_flow():
 
     print(model.token_embedding.weight.grad)
     print(model.position_embedding.weight.grad)
+
+
+def test_token_embedding_matrix_shape():
+    model=GPT2Embeddings(
+        vocab_size=100,
+        max_seq_length=20,
+        embedding_dim=16
+    )
+
+    assert model.token_embedding.weight.shape == (100,16)
+
+def test_position_embedding_matrix_shape():
+    model=GPT2Embeddings(
+        vocab_size=100,
+        max_seq_length=20,
+        embedding_dim=16
+    )
+
+    assert model.position_embedding.weight.shape == (20,16)
