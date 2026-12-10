@@ -1,3 +1,4 @@
-PyTorch: 2.15.0+cu132
-NumPy: 2.5.5
-Pytest: 9.2.0
+
+torch
+numpy
+pytest
