@@ -220,6 +220,19 @@ def test_QKV_weights_receive_gradients(attention):
 # EDGE CASES TESTS
 # 1. Single-token sequence	Attention works with sequence length 1.
 # 2. Batch size 1	Attention works with a single sample.
+
+def test_single_token_input(attention):
+    x = torch.randn(1, 1, 16)
+
+    output = attention(x)
+
+    # verify output shape
+    assert output.shape == (1, 1, 4)
+
+    # verify all output values are finite
+    assert torch.isfinite(output).all()
+
+
 # 3. Sequence length 2	Attention works with two tokens.
 # 4. Different sequence lengths	Output dimensions adapt appropriately.
 # 5. Zero input	Output remains finite.
