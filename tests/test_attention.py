@@ -190,11 +190,32 @@ def test_future_token_invariance(attention):
 # 1. Query gradient	Query weights receive gradients.
 # 2. Key gradient	Key weights receive gradients.
 # 3. Value gradient	Value weights receive gradients.
+
+def test_QKV_weights_receive_gradients(attention):
+
+    x = torch.randn(2, 4, 16)
+
+    # forward pass
+    output = attention(x)
+
+    # calculating a scalar loss
+    loss = output.sum()
+
+    # backprop
+    loss.backward()
+
+    # checking grads exist
+    assert attention.query.weight.grad is not None
+    assert attention.key.weight.grad is not None
+    assert attention.value.weight.grad is not None
+
 # 4. Query bias gradient	Query bias receives gradients.
 # 5. Key bias gradient	Key bias receives gradients.
 # 6. Value bias gradient	Value bias receives gradients.
 # 7. Input gradient	Input tensor receives gradients.
 # 8. Non-zero gradients	Gradients are not entirely zero.
+
+
 
 # EDGE CASES TESTS
 # 1. Single-token sequence	Attention works with sequence length 1.
