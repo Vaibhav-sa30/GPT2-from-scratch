@@ -20,6 +20,11 @@ class CausalSelfAttention(nn.Module):
 
         return scores
 
+    def softmax_normalized(self, scores):
+        attention_weights = F.softmax(scores, dim=-1)
+        return attention_weights
+
+
     def forward(self, x):
         batch_size, seq_length, _ = x.shape
 
@@ -31,22 +36,22 @@ class CausalSelfAttention(nn.Module):
         # compute scaled attention scores
         scores = self.scaled_attention_scores(Q, K)
 
-        # construct causal mask
+        # Construct causal mask
         mask = torch.triu(
             torch.ones(
                 seq_length,
                 seq_length,
                 device=x.device,
                 dtype=torch.bool
-            ), 
+            ),
             diagonal=1
         )
 
-        # block attention to future position
+        # Mask future positions
         scores = scores.masked_fill(mask, float("-inf"))
 
-        # convert scores into attention weights
-        attention_weights = F.softmax(scores, dim=-1)
+        # Apply softmax
+        attention_weights = self.softmax_normalized(scores)
 
         # aggregate value vectors
         output = attention_weights @ V

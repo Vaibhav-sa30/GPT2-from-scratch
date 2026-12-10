@@ -122,3 +122,19 @@ def test_scaling_correctness(attention):
     assert torch.allclose(scores, expected)
 
     
+def test_softmax_normalization(attention):
+
+    scores = torch.tensor([
+        [1.0, 2.0, 3.0, 4.0],
+        [2.0, 3.0, 1.0, 4.0],
+        [3.0, 1.0, 2.0, 4.0],
+        [4.0, 2.0, 3.0, 1.0]
+    ])
+
+    normalized_weights = attention.softmax_normalized(scores)
+
+    row_sums = normalized_weights.sum(dim=-1)
+
+    expected = torch.ones(4)
+
+    assert torch.allclose(row_sums, expected)
