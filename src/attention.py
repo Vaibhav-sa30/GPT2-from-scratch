@@ -1,3 +1,4 @@
+import math
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -12,6 +13,13 @@ class CausalSelfAttention(nn.Module):
 
         self.d_k = d_k
 
+    def scaled_attention_scores(self, query, key):
+
+        scores = query @ key.transpose(-2, -1)
+        scores = scores / math.sqrt(self.d_k)
+
+        return scores
+
     def forward(self, x):
         batch_size, seq_length, _ = x.shape
 
@@ -21,7 +29,7 @@ class CausalSelfAttention(nn.Module):
         V = self.value(x)
 
         # compute scaled attention scores
-        scores = (Q @ K.transpose(-2, -1))/(self.d_k ** 0.5)
+        scores = self.scaled_attention_scores(Q, K)
 
         # construct causal mask
         mask = torch.triu(

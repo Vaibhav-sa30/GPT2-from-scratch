@@ -82,10 +82,43 @@ def test_attention_weights(attention, embeddings):
 
     assert attention_weights.shape == (2,4,4)
 
-def test_QKV_weight_matrix_shape(attention, embeddings):
+# before projection:
+def test_QKV_weight_matrix_shape(attention):
 
     W_Q = attention.query.weight
     W_K = attention.key.weight
     W_V = attention.value.weight
 
     assert W_Q.shape == W_K.shape == W_V.shape == (4,16)
+
+def test_projection_bias_shape(attention):
+
+    b_Q = attention.query.bias
+    b_K = attention.key.bias
+    b_V = attention.value.bias
+
+    assert b_Q.shape == b_K.shape == b_V.shape == (4,)
+
+# FUNCTIONAL TESTS
+
+def test_scaling_correctness(attention):
+
+    Q = torch.tensor([
+        [1.0, 1.0, 1.0, 1.0],
+        [2.0, 2.0, 2.0, 2.0]
+    ])
+
+    K = torch.tensor([
+        [1.0, 1.0, 1.0, 1.0],
+        [2.0, 2.0, 2.0, 2.0]
+
+    ])
+    scores = attention.scaled_attention_scores(Q, K)
+    expected = torch.tensor([
+        [2.0, 4.0],
+        [4.0, 8.0]
+    ])
+
+    assert torch.allclose(scores, expected)
+
+    
