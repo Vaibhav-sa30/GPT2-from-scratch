@@ -81,3 +81,11 @@ def test_attention_weights(attention, embeddings):
     attention_weights = F.softmax(attention_scores, dim=-1)
 
     assert attention_weights.shape == (2,4,4)
+
+def test_QKV_weight_matrix_shape(attention, embeddings):
+
+    W_Q = attention.query.weight
+    W_K = attention.key.weight
+    W_V = attention.value.weight
+
+    assert W_Q.shape == W_K.shape == W_V.shape == (4,16)
