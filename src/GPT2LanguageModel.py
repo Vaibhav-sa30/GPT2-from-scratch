@@ -22,7 +22,7 @@ class GPT2LanguageModel(nn.Module):
         
         self.transformer = TransformerStack(num_layers, d_model, num_heads, d_ff)
 
-        self.final_score = LayerNorm(d_model)
+        self.final_norm = LayerNorm(d_model)
 
         self.lm_head = nn.Linear(d_model, vocab_size, bias=False)
 
