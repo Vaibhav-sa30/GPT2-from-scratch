@@ -1,0 +1,83 @@
+import torch 
+from src.attention import CausalSelfAttention
+from src.embeddings import GPT2Embeddings
+import pytest
+import torch.nn.functional as F
+
+
+# I can think of testing the CausalSelfAttention class on 3 faces.
+# 1. structural tests to see if tensors and parameters are shaped correctly
+# 2. functional tests to see if attention mathematically behave as expected
+# 3. behavioral tests to see if attention satisfy the causal constraint and support gradient-based learning
+
+
+@pytest.fixture
+def model():
+    return GPT2Embeddings(
+        vocab_size=100,
+        max_seq_length=20,
+        embedding_dim=16
+    )
+
+@pytest.fixture
+def attention():
+    return CausalSelfAttention(
+        d_model=16,
+        d_k=4
+    )
+
+@pytest.fixture
+def tensor_ids():
+    return torch.tensor([
+        [1,2,3,5],
+        [4,6,7,8]
+    ])
+
+@pytest.fixture
+def embeddings(model, tensor_ids):
+    return model(tensor_ids)
+
+
+# final output we get
+def test_attention_output_shape(attention, embeddings):
+
+    attention_output = attention(embeddings)
+
+    assert attention_output.shape == (2,4,4)
+
+
+def test_query_projection_shape(attention, embeddings):
+
+    query = attention.query(embeddings)
+
+    assert query.shape == (2,4,4)
+
+
+def test_key_projection_shape(attention, embeddings):
+
+    key = attention.key(embeddings)
+
+    assert key.shape == (2,4,4)
+
+def test_value_projection_shape(attention, embeddings):
+
+    value = attention.value(embeddings)
+
+    assert value.shape == (2,4,4)
+
+
+# after dividing by d_k ** 0.5
+def test_attention_scores(attention, embeddings):
+
+    attention_scores = (attention.query(embeddings) @ attention.key(embeddings).transpose(-2,-1))/ (attention.d_k ** 0.5)
+
+    assert attention_scores.shape == (2,4,4)
+
+# after applying softmax
+def test_attention_weights(attention, embeddings):
+
+    attention_scores = (attention.query(embeddings) @ attention.key(embeddings))/ (attention.d_k ** 0.5)
+
+    attention_weights = F.softmax(attention_scores, dim=-1)
+
+    assert attention_weights.shape == (2,4,4)

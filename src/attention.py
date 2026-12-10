@@ -38,7 +38,7 @@ class CausalSelfAttention(nn.Module):
         scores = scores.masked_fill(mask, float("-inf"))
 
         # convert scores into attention weights
-        attention_weights = F.softmax(scores, dim=1)
+        attention_weights = F.softmax(scores, dim=-1)
 
         # aggregate value vectors
         output = attention_weights @ V
