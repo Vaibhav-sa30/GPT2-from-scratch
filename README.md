@@ -1,7 +1,5 @@
 # GPT2-from-scratch
 
-# GPT-2 from Scratch
-
 here (as of 11th Dec, 2026) I am implementing GPT-2 from scratch using PyTorch to understand how decoder-only transformer language models work, from their individual components to training and autoregressive text generation.
 
 Eventual goal is get into mech interp. Goal with this exercise is to understand the architecture at a level where I can reason about its implementation, inspect its internal computations, and eventually use it as a foundation for experiments related to mechanistic interpretability and AI safety.
