@@ -1,6 +1,8 @@
 # GPT2-from-scratch
 
-here (as of 11th Dec, 2026) I am implementing GPT-2 from scratch using PyTorch to understand how decoder-only transformer language models work, from their individual components to training and autoregressive text generation.
+here (as of 11th Dec, 2026) I am implementing GPT-2 from scratch using PyTorch to understand how decoder-only transformer language models work, from their individual components to training and autoregressive text generation. 
+
+In the process, i made some rough notes in [this colab](https://colab.research.google.com/drive/1UVVLnQRHTD6CrwYbcE9Gn0DbVbxV576s?usp=sharing). Which I also used for tiny exercises, learning, and experimentation.
 
 Eventual goal is get into mech interp. Goal with this exercise is to understand the architecture at a level where I can reason about its implementation, inspect its internal computations, and eventually use it as a foundation for experiments related to mechanistic interpretability and AI safety.
 
@@ -96,27 +98,34 @@ I am currently working on converting token streams into training examples using 
 
 ```text
 GPT2-from-scratch/
-│
-├── src/
-│   ├── embeddings.py
-│   ├── attention.py
-│   ├── multi_headed_attention.py
-│   ├── layer_norm.py
-│   ├── feed_forward.py
-│   ├── transformer_block.py
-│   ├── transformer_stack.py
-│   ├── gpt2languagemodel.py
-│   └── dataset.py
-│
-├── training/
-│   └── train.py
-│
-├── experiments/
+├── experiments
 │   └── tokenization.py
-│
-├── tests/
-│
-└── README.md
+├── src
+│   ├── __init__.py
+│   ├── attention.py
+│   ├── dataset.py
+│   ├── embeddings.py
+│   ├── feed_forward.py
+│   ├── GPT2LanguageModel.py
+│   ├── layer_norm.py
+│   ├── multi_headed_attention.py
+│   ├── transformer_stack.py
+│   └── TransformerBlock.py
+├── tests
+│   ├── test_attention.py
+│   ├── test_embeddings.py
+│   ├── test_feedforward.py
+│   ├── test_gpt2language_model.py
+│   ├── test_layernorm.py
+│   ├── test_multi_head.py
+│   ├── test_transformer_block.py
+│   └── test_transformer_stack.py
+├── training
+│   ├── __init__.py
+│   └── train.py
+├── experiment_ideas.md
+├── README.md
+└── requirements.txt
 ```
 
 ## What I Want to Explore Next
@@ -134,8 +143,7 @@ These are exploratory directions rather than completed experiments. I want to us
 
 ## Learning Approach
 
-I am building this project incrementally rather than relying on a pre-existing complete implementation.
+I am building this project incrementally from first principles.  For each component, I first studied the underlying mathematical operation deeply, derive the mathematical elements by hand, visualize it, then implement it in PyTorch, and then examine its tensor dimensions and behaviour. I also intend to maintain separate tests for the individual components and the complete model.
 
-For each component, I first study the underlying mathematical operation, implement it in PyTorch, and then examine its tensor dimensions and behaviour. I also intend to maintain separate tests for the individual components and the complete model.
-
-I am using this process to develop a first-principles understanding of transformer language models rather than simply reproducing an architecture.
+Treating this as an upgrade of my earlier learning when I [reproduced Mculloch-Pitts Neuron paper and implement the boolean neural net from absolute scratch](https://github.com/Vaibhav-sa30/mculloh-pitts-neuron-reconstruction).
+.
